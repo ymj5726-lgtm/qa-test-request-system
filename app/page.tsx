@@ -625,6 +625,7 @@ export default function Home() {
       '시험항목',
       '성적번호',
       '품목명',
+      '제조번호',
       '담당자',
       '판정결과',
       '판정일자',
@@ -655,6 +656,7 @@ export default function Home() {
           formatCell(item.sampleType),
           formatCell(item.reportNo),
           formatCell(item.productName),
+          formatCell(item.lotNo),
           formatCell(item.manager),
           formatCell(item.judgement),
           formatCell(item.judgementDate),
@@ -1708,6 +1710,7 @@ export default function Home() {
                 <th className="border p-2">시험항목</th>
                 <th className="border p-2">성적번호</th>
                 <th className="border p-2">품목명</th>
+                <th className="border p-2">제조번호</th>
                 <th className="border p-2 bg-blue-50 text-blue-800">담당자</th>
                 <th className="border p-2">판정결과</th>
                 <th className="border p-2">판정일자</th>
@@ -1733,6 +1736,7 @@ export default function Home() {
                         <td className="border p-2">{item.sampleType}</td>
                         <td className="border p-2">{item.reportNo}</td>
                         <td className="border p-2">{item.productName}</td>
+                        <td className="border p-2">{item.lotNo || '-'}</td>
 
                         {/* 담당자 */}
                         <td className="border p-2">
@@ -1926,7 +1930,7 @@ export default function Home() {
                   })
                 ) : (
                   <tr>
-                    <td colSpan={10} className="border p-8 text-gray-500">
+                    <td colSpan={11} className="border p-8 text-gray-500">
                       데이터가 존재하지 않습니다.
                     </td>
                   </tr>
